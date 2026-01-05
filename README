@@ -1,0 +1,68 @@
+ShopyFlow – Productized Web Dev Landing
+=======================================
+
+This repo contains a simple, deployable static site to sell fixed‑scope web development packages with minimal sales overhead. It’s designed for busy 8–5 professionals who want straightforward, weekend‑friendly freelance work.
+
+What’s included
+---------------
+
+- `index.html` – Landing page with sections for services, portfolio, testimonials, booking, and contact
+- `css/styles.css` – Minimal, modern styling
+- `js/main.js` – Renders packages/portfolio/testimonials from config
+- `data/content.js` – All editable content (packages, prices, features, links)
+- `assets/` – Placeholder images (add your own)
+
+Quick start
+-----------
+
+1. Edit `data/content.js`:
+	- Replace `calendly` link with your Calendly URL
+	- Replace each `checkout` with your Stripe Checkout link(s)
+	- Update package names, prices, features
+	- Swap portfolio items and testimonials
+2. Wire the contact form:
+	- In `index.html`, set the `action` on the form to your Formspree endpoint (e.g. `https://formspree.io/f/xxxxxx`)
+	- Or swap to your own backend endpoint
+
+Run locally
+-----------
+
+No build required. Just open `index.html` in your browser:
+
+macOS Finder: double‑click `index.html`
+
+Or using a simple local server (optional):
+
+1. If you have Python installed: `python3 -m http.server` in the repo root
+2. Navigate to `http://localhost:8000`
+
+Deploy options
+--------------
+
+### GitHub Pages
+
+1. Commit and push to GitHub
+2. In the repo Settings → Pages: select `Deploy from a branch`
+3. Branch: `main`, Folder: `/ (root)`
+4. Save – your site will be available at `https://<user>.github.io/<repo>/`
+
+### Netlify
+
+1. Create a new site from Git → Connect to your repository
+2. Build command: none (static site), Publish directory: `/`
+3. Deploy – Netlify will serve the site
+
+Customize
+---------
+
+- Replace images in `assets/` and update paths in `data/content.js`
+- Update colors and typography in `css/styles.css`
+- Adjust sections in `index.html` (hero copy, CTAs)
+
+Notes
+-----
+
+- Stripe Checkout links are placeholders. Generate real links in your Stripe Dashboard → Payment Links or Checkout Sessions.
+- Calendly URL is a placeholder. Replace with your actual scheduling link.
+- Formspree requires creating a form endpoint. See https://formspree.io for a quick setup.
+
