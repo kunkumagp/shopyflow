@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Side Income with Web Dev – Practical Blueprint</title>
+  <meta name="description" content="A step‑by‑step plan to make extra money with web development without sales calls, while keeping your 8–5 job." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; }
+    .guide h1 { font-size: clamp(26px, 4.5vw, 38px); margin-bottom: 8px; }
+    .lead { color: var(--muted); margin-bottom: 20px; }
+    .callout { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 24px 0; }
+    .toc a { display: block; color: var(--text); text-decoration: none; border: 1px solid var(--border); background: #0b0f14; border-radius: 8px; padding: 12px; }
+    .toc a:hover { border-color: var(--text); }
+    .section h2 { margin-top: 24px; }
+    .checklist { padding-left: 20px; }
+    .checklist li { margin: 6px 0; }
+    .script { background: #0b0f14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; white-space: pre-wrap; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">ShopyFlow</div>
+      <nav class="nav">
+        <a href="/index.html">Home</a>
+        <a href="/index.html#services">Services</a>
+        <a href="/index.html#portfolio">Portfolio</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container guide">
+      <h1>Side Income with Web Development</h1>
+      <p class="lead">No door‑to‑door sales. Fixed‑scope packages. Async communication. Weekend‑friendly delivery.</p>
+
+      <div class="callout">
+        <strong>Goal:</strong> $500–$2,000/month in predictable side income while keeping your 8–5 job.
+        <br />
+        <strong>Constraints:</strong> Minimal calls, clear scope, fixed price, reusable templates.
+      </div>
+
+      <div class="toc">
+        <a href="#quickstart">7‑Day Quickstart</a>
+        <a href="#packages">Productized Packages</a>
+        <a href="#platforms">Platform Setup</a>
+        <a href="#scripts">Scripts & Templates</a>
+        <a href="#time">Time Management</a>
+        <a href="#next">Next Steps</a>
+      </div>
+
+      <section id="quickstart" class="section">
+        <h2>7‑Day Quickstart</h2>
+        <ol class="checklist">
+          <li><strong>Day 1:</strong> Pick your niche (Landing pages, Shopify starter, WordPress fixes). Write one‑line value prop.</li>
+          <li><strong>Day 2:</strong> Set up <a href="https://fiverr.com" target="_blank" rel="noopener">Fiverr</a> + <a href="https://upwork.com" target="_blank" rel="noopener">Upwork</a> profiles. Upload 2 sample projects.</li>
+          <li><strong>Day 3:</strong> Create 3 fixed‑scope packages. Add prices, features, and turnaround (see below).</li>
+          <li><strong>Day 4:</strong> Publish your landing page (<a href="/index.html">/index.html</a>) with booking + contact + Stripe links.</li>
+          <li><strong>Day 5:</strong> Apply to 10 relevant jobs on Upwork. Publish 2 Fiverr gigs.</li>
+          <li><strong>Day 6:</strong> Prepare reusable templates: proposal, onboarding, delivery checklist.</li>
+          <li><strong>Day 7:</strong> First delivery rehearsal from templates. Refine and timebox.</li>
+        </ol>
+      </section>
+
+      <section id="packages" class="section">
+        <h2>Productized Packages</h2>
+        <p class="muted">Keep scope tiny and predictable. Link orders to Stripe Payment Links.</p>
+        <ul class="checklist">
+          <li><strong>Landing Page – Basic ($299, 3 days):</strong> 1‑page responsive, SEO‑ready, contact form wired.</li>
+          <li><strong>Landing Page – Standard ($599, 5 days):</strong> + animations, analytics, copy assist (1 round), A/B variant.</li>
+          <li><strong>Shopify Store – Starter ($899, 7 days):</strong> theme setup, products/collections, payments/shipping, launch checklist.</li>
+        </ul>
+        <p>These are already set in your site’s <code>data/content.js</code> and rendered on <a href="/index.html#services">Services</a>.</p>
+      </section>
+
+      <section id="platforms" class="section">
+        <h2>Platform Setup</h2>
+        <ul class="checklist">
+          <li><strong>Fiverr:</strong> Create 2 gigs with package tiers. Use project images (from portfolio).</li>
+          <li><strong>Upwork:</strong> Target fixed‑price job posts. Apply with a 3‑paragraph proposal (see template).</li>
+          <li><strong>Codeable / Toptal (later):</strong> Once you have reviews, apply for vetted platforms.</li>
+        </ul>
+        <p class="muted">Tip: Aim for 3–5 hours per project; avoid hourly until you have capacity.</p>
+      </section>
+
+      <section id="scripts" class="section">
+        <h2>Scripts & Templates</h2>
+        <h3>Upwork Proposal (short)</h3>
+        <div class="script">Hi [Name],
+
+I can deliver a clean [landing page/shopify setup] in [3–7] days with clear scope:
+- [3] sections, responsive, SEO‑ready
+- Contact form wired to your email
+- Basic analytics setup
+
+Fixed price: $[299/599/899]
+No meetings required—async updates and a 2‑minute kickoff form.
+Portfolio: [your link]
+Delivery checklist attached.
+
+If that works, I can start [date].
+Best,
+[Your Name]
+        </div>
+
+        <h3>Onboarding Form (questions)</h3>
+        <div class="script">• Business name + logo (or text)
+• 3 competitor/example URLs
+• Headline + 3 bullets (benefits)
+• Contact email + calendar link
+• Brand color preference
+        </div>
+
+        <h3>Delivery Checklist</h3>
+        <div class="script">☑ Responsive across mobile/tablet/desktop
+☑ Lighthouse: Performance > 90, SEO > 90
+☑ Meta title/description set
+☑ Contact form test (success + failure)
+☑ Analytics connected
+☑ Handover doc: how to edit content
+        </div>
+      </section>
+
+      <section id="time" class="section">
+        <h2>Time Management</h2>
+        <ul class="checklist">
+          <li>Limit to 10–15 hrs/week; use weekends for build, weekdays for messages.</li>
+          <li>Prefer fixed‑scope projects; say no to vague requirements.</li>
+          <li>Keep a reusable boilerplate; aim to reuse 60–70% each project.</li>
+          <li>Underpromise, overdeliver on timelines; communicate status once/day.</li>
+        </ul>
+      </section>
+
+      <section id="next" class="section">
+        <h2>Next Steps</h2>
+        <ul class="checklist">
+          <li>Replace Calendly and Stripe links in <code>data/content.js</code>.</li>
+          <li>Set Formspree endpoint in <code>index.html</code> contact form.</li>
+          <li>Publish on GitHub Pages or Netlify (see README).</li>
+          <li>Apply to 10 Upwork jobs and publish 2 Fiverr gigs this week.</li>
+        </ul>
+        <div class="actions" style="display:flex;gap:12px;margin-top:12px;">
+          <a class="btn btn-primary" href="/index.html#services">Choose a package</a>
+          <a class="btn btn-secondary" href="/index.html#book">Book a call</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ShopyFlow</strong>
+        <div class="muted">© <span id="year"></span> All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html#services">Services</a>
+        <a href="/index.html#portfolio">Portfolio</a>
+        <a href="/index.html#contact">Contact</a>
+        <a href="mailto:hello@example.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopyFlow – Productized Web Development Services</title>
+  <meta name="description" content="Launch fast with fixed‑price web dev packages. No sales calls. Clear deliverables. Weekend‑friendly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">ShopyFlow</div>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <a href="/pages/side-income.html">Guide</a>
+        <a href="#book" class="btn btn-sm">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Fixed‑scope web dev packages for busy 8–5 pros</h1>
+        <p>Skip cold sales. Pick a package, book a slot, and ship in days—not months.</p>
+        <div class="hero-actions">
+          <a id="cta-order" class="btn btn-primary" href="#services">Choose a package</a>
+          <a id="cta-book" class="btn btn-secondary" href="#book">Book a call</a>
+        </div>
+        <div class="trust-badges">
+          <span>✅ Clear deliverables</span>
+          <span>⏱️ 3–7 day turnaround</span>
+          <span>💬 Async communication</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Productized Services</h2>
+        <p class="section-subtitle">Transparent scope. Flat price. Weekend‑friendly execution.</p>
+        <div id="packages" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section alt">
+      <div class="container">
+        <h2>Recent Work</h2>
+        <p class="section-subtitle">Selected projects and templates I reuse to deliver fast.</p>
+        <div id="portfolioGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section">
+      <div class="container">
+        <h2>Happy Clients</h2>
+        <div id="testimonialsGrid" class="grid testimonials"></div>
+      </div>
+    </section>
+
+    <section id="book" class="section alt">
+      <div class="container">
+        <h2>Book a 15‑min intro call</h2>
+        <p class="section-subtitle">Prefer async? Skip the call and order directly from any package.</p>
+        <a id="calendlyLink" class="btn btn-primary" target="_blank" rel="noopener" href="https://calendly.com/your-username/intro-call">Open Calendly</a>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="section-subtitle">Tell me about your project. I reply within 24 hours on weekdays.</p>
+        <form id="contactForm" class="contact-form" action="https://formspree.io/f/your_form_id" method="POST">
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="What do you need?" required></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="New inquiry from ShopyFlow" />
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Inquiry</button>
+            <span id="formStatus" class="form-status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ShopyFlow</strong>
+        <div class="muted">© <span id="year"></span> All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:hello@example.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/data/content.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
