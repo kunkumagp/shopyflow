@@ -1,0 +1,109 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: shopyflow-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: shopyflow
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: shopyflow
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - shopyflow
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: shopyflow-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - shopyflow
+
+  # Laravel Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: shopyflow-backend
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./backend:/var/www
+      - ./backend/storage:/var/www/storage
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: mysql
+      DB_DATABASE: shopyflow
+      DB_USERNAME: shopyflow
+      DB_PASSWORD: secret
+      REDIS_HOST: redis
+      QUEUE_CONNECTION: redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - shopyflow
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  # Laravel Queue Worker
+  queue:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: shopyflow-queue
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./backend:/var/www
+    environment:
+      DB_HOST: mysql
+      DB_DATABASE: shopyflow
+      DB_USERNAME: shopyflow
+      DB_PASSWORD: secret
+      REDIS_HOST: redis
+      QUEUE_CONNECTION: redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - shopyflow
+    command: php artisan queue:work --sleep=3 --tries=3
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: shopyflow-frontend
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:8000/api
+      REACT_APP_STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY}
+    depends_on:
+      - backend
+    networks:
+      - shopyflow
+    command: npm start
+
+networks:
+  shopyflow:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
