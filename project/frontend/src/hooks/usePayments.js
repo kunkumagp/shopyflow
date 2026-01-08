@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { stripeService } from '../services/stripeService';
+import stripeService from '../services/stripeService';
 
 export const usePayments = () => {
   const [payments, setPayments] = useState([]);
@@ -12,7 +12,9 @@ export const usePayments = () => {
     setError(null);
     try {
       const response = await stripeService.getPayments();
-      setPayments(response.data || response);
+      // API returns {success: true, data: {current_page, data, ...}}
+      const result = response.data || response;
+      setPayments(result.data || []);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch payments');
     } finally {

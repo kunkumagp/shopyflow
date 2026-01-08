@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { leadService } from '../services/leadService';
+import leadService from '../services/leadService';
 
 export const useLeads = (filters = {}) => {
   const [leads, setLeads] = useState([]);
@@ -17,12 +17,14 @@ export const useLeads = (filters = {}) => {
     setError(null);
     try {
       const response = await leadService.getLeads({ ...filters, page });
-      setLeads(response.data);
+      // API returns {success: true, data: {current_page, data, ...}}
+      const result = response.data || response;
+      setLeads(result.data || []);
       setPagination({
-        currentPage: response.current_page,
-        lastPage: response.last_page,
-        total: response.total,
-        perPage: response.per_page,
+        currentPage: result.current_page || 1,
+        lastPage: result.last_page || 1,
+        total: result.total || 0,
+        perPage: result.per_page || 15,
       });
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch leads');

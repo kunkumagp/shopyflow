@@ -1,4 +1,5 @@
 import apiClient from './apiClient';
+import axios from 'axios';
 
 /**
  * Lead Service
@@ -12,10 +13,21 @@ class LeadService {
    */
   async createLead(data) {
     try {
+      // Fetch CSRF cookie first (use axios directly to avoid /api prefix)
+      console.log('Fetching CSRF cookie...');
+      const baseURL = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:8000';
+      await axios.get(`${baseURL}/sanctum/csrf-cookie`, {
+        withCredentials: true
+      });
+      
+      console.log('Creating lead with data:', data);
       const response = await apiClient.post('/leads', data);
+      console.log('Lead created successfully:', response.data);
       return response.data;
     } catch (error) {
       console.error('Error creating lead:', error);
+      console.error('Error response:', error.response);
+      console.error('Error message:', error.message);
       throw this.handleError(error);
     }
   }

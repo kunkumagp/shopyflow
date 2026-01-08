@@ -10,6 +10,7 @@ const apiClient = axios.create({
     'Content-Type': 'application/json',
   },
   timeout: 30000, // 30 seconds
+  withCredentials: true, // Enable sending cookies for CSRF protection
 });
 
 // Request interceptor for adding auth token

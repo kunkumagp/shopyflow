@@ -21,7 +21,7 @@ class LeadFactory extends Factory
         ];
     }
 
-    public function new(): static
+    public function newStatus(): static
     {
         return $this->state(fn (array $attributes) => [
             'status' => 'new',

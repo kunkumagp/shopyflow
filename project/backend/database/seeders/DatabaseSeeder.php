@@ -16,22 +16,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create admin user
-        $user = User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@shopyflow.com',
-            'password' => bcrypt('password'),
-            'role' => 'admin',
-        ]);
+        // Create admin user (if doesn't exist)
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@shopyflow.com'],
+            [
+                'name' => 'Admin User',
+                'password' => bcrypt('password'),
+                'role' => 'admin',
+            ]
+        );
 
-        echo "✅ Admin user created: admin@shopyflow.com / password\n";
+        echo "✅ Admin user ready: admin@shopyflow.com / password\n";
 
         // Create demo leads
         $leads = [];
         
         // New leads
         for ($i = 0; $i < 5; $i++) {
-            $leads[] = Lead::factory()->new()->create();
+            $leads[] = Lead::factory()->newStatus()->create();
         }
         
         // Contacted leads
@@ -68,10 +70,9 @@ class DatabaseSeeder extends Seeder
             // Create payment for won deals
             Payment::create([
                 'deal_id' => $deal->id,
-                'lead_id' => $lead->id,
+                'stripe_session_id' => 'cs_demo_' . uniqid(),
                 'amount' => $deal->value,
-                'stripe_payment_intent' => 'pi_demo_' . uniqid(),
-                'stripe_status' => 'succeeded',
+                'status' => 'paid',
                 'paid_at' => now(),
             ]);
             
@@ -83,7 +84,7 @@ class DatabaseSeeder extends Seeder
         foreach ($openLeads as $lead) {
             Deal::factory()->create([
                 'lead_id' => $lead->id,
-                'stage' => 'open',
+                'stage' => 'proposal',
             ]);
             $dealCount++;
         }

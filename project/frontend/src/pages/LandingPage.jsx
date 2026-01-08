@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { leadService } from '../services/leadService';
+import leadService from '../services/leadService';
 import StripeCheckoutButton from '../components/StripeCheckoutButton';
 import './LandingPage.css';
 

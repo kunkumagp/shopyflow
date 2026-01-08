@@ -15,27 +15,25 @@ class DealFactory extends Factory
         return [
             'lead_id' => Lead::factory(),
             'value' => $this->faker->randomFloat(2, 50, 1000),
-            'stage' => $this->faker->randomElement(['open', 'negotiation']),
-            'status' => 'open',
+            'stage' => $this->faker->randomElement(['new', 'proposal', 'negotiation']),
             'hubspot_deal_id' => $this->faker->optional()->numerify('######'),
-            'close_date' => $this->faker->optional()->dateTimeBetween('now', '+30 days'),
+            'closed_at' => $this->faker->optional()->dateTimeBetween('now', '+30 days'),
         ];
     }
 
     public function won(): static
     {
         return $this->state(fn (array $attributes) => [
-            'status' => 'won',
-            'stage' => 'negotiation',
-            'close_date' => now(),
+            'stage' => 'won',
+            'closed_at' => now(),
         ]);
     }
 
     public function lost(): static
     {
         return $this->state(fn (array $attributes) => [
-            'status' => 'lost',
-            'close_date' => now(),
+            'stage' => 'lost',
+            'closed_at' => now(),
         ]);
     }
 }
