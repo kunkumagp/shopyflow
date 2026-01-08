@@ -32,13 +32,10 @@ class SendWelcomeEmail implements ShouldQueue
     public function handle(): void
     {
         try {
-            // TODO: Implement actual email sending using Laravel Mail
-            // For now, we'll just log and create email log entry
-            
             Log::info("Sending welcome email to {$this->lead->email}");
 
-            // Example: Uncomment when mail is configured
-            // Mail::to($this->lead->email)->send(new WelcomeMail($this->lead));
+            // Send welcome email using Mailable class
+            Mail::to($this->lead->email)->send(new \App\Mail\WelcomeMail($this->lead));
 
             // Create email log
             EmailLog::create([

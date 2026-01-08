@@ -34,8 +34,11 @@ class SendThankYouEmail implements ShouldQueue
         try {
             Log::info("Sending thank you email to {$this->lead->email}");
 
-            // TODO: Implement actual email sending
-            // Mail::to($this->lead->email)->send(new ThankYouMail($this->lead));
+            // Get the latest deal for this lead
+            $deal = $this->lead->deals()->latest()->first();
+
+            // Send thank you email using Mailable class
+            Mail::to($this->lead->email)->send(new \App\Mail\ThankYouMail($this->lead, $deal));
 
             // Create email log
             EmailLog::create([

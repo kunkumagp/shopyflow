@@ -40,8 +40,8 @@ class SendReEngagementEmail implements ShouldQueue
 
             Log::info("Sending re-engagement email to {$this->lead->email}");
 
-            // TODO: Implement actual email sending
-            // Mail::to($this->lead->email)->send(new ReEngagementMail($this->lead));
+            // Send re-engagement email using Mailable class
+            Mail::to($this->lead->email)->send(new \App\Mail\ReEngagementMail($this->lead));
 
             // Create email log
             EmailLog::create([

@@ -41,8 +41,11 @@ class SendAbandonedCheckoutEmail implements ShouldQueue
 
             Log::info("Sending abandoned checkout email to {$this->lead->email}");
 
-            // TODO: Implement actual email sending
-            // Mail::to($this->lead->email)->send(new AbandonedCheckoutMail($this->lead));
+            // Get the latest deal for this lead
+            $deal = $this->lead->deals()->latest()->first();
+
+            // Send abandoned checkout email using Mailable class
+            Mail::to($this->lead->email)->send(new \App\Mail\AbandonedCheckoutMail($this->lead, $deal));
 
             // Create email log
             EmailLog::create([

@@ -42,8 +42,8 @@ class SendNurtureEmail implements ShouldQueue
 
             Log::info("Sending nurture email #{$this->sequenceNumber} to {$this->lead->email}");
 
-            // TODO: Implement actual email sending
-            // Mail::to($this->lead->email)->send(new NurtureMail($this->lead, $this->sequenceNumber));
+            // Send nurture email using Mailable class
+            Mail::to($this->lead->email)->send(new \App\Mail\NurtureMail($this->lead, $this->sequenceNumber));
 
             // Create email log
             EmailLog::create([
