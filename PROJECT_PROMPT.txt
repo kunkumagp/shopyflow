@@ -1,0 +1,129 @@
+I want you to act as a full-stack developer and build a complete Marketing Automation SaaS system with Laravel backend, React frontend, HubSpot integration, and Stripe payments. 
+
+Follow this **generation order**, section by section. Only generate the current section, then wait for confirmation before moving to the next. Each section should be **complete and functional**.
+
+---
+
+## **SECTION 1 – Backend Models & Migrations**
+Generate Laravel 11+ Eloquent models and migrations for these:
+
+Models:
+- User (id, name, email, password, role: admin/sales, timestamps)
+- Lead (id, name, email, phone, source, status: new/contacted/qualified/converted/lost, hubspot_contact_id, timestamps)
+- Deal (id, lead_id, hubspot_deal_id, stage: new/proposal/negotiation/won/lost, value, closed_at)
+- Payment (id, deal_id, stripe_session_id, amount, status: pending/paid/failed, paid_at)
+- EmailLog (id, lead_id, type, opened, sent_at)
+- ActivityLog (id, model, model_id, action, message, timestamps)
+- StatsDaily (id, date, total_leads, total_sales, conversions)
+
+Include:
+- Fillable fields
+- Relationships (Lead hasOne Deal, Deal hasMany Payments, Lead hasMany EmailLogs)
+- Soft deletes where appropriate
+- Timestamps
+
+Wait for confirmation after generating before moving to next section.
+
+---
+
+## **SECTION 2 – Backend Controllers & API Routes**
+Generate Laravel controllers and routes:
+
+Controllers:
+- LeadController: create/update leads, mark lost
+- StripeCheckoutController: create Stripe sessions, handle success/cancel
+- HubSpotWebhookController: handle HubSpot webhook events
+- PaymentController: confirm payments
+
+API Endpoints:
+- POST /api/leads
+- POST /api/hubspot/log
+- POST /api/stripe/webhook
+- POST /api/lead/lost
+- POST /api/payment/success
+- GET /api/dashboard
+
+Include:
+- Validation, error handling
+- Dispatch queue jobs for async HubSpot sync and emails
+
+Wait for confirmation before next section.
+
+---
+
+## **SECTION 3 – Stripe Checkout Integration**
+Generate Laravel StripeCheckoutController and React integration:
+
+- Laravel endpoints: `/stripe/create-session`, `/stripe/success`, `/stripe/cancel`
+- Stripe webhook for payment confirmation
+- Update Deal stage to "won" on payment
+- Trigger HubSpot workflow via webhook
+- React frontend: capture `deal_id`, call `/api/stripe/create-session`, redirect to Stripe checkout
+- Use environment variables for Stripe keys
+- Include queue handling if needed
+
+Wait for confirmation before next section.
+
+---
+
+## **SECTION 4 – HubSpot Integration & Automation Workflows**
+Generate Laravel HubSpot integration:
+
+- Sync new leads to HubSpot Contact
+- Create HubSpot Deal in pipeline
+- Implement workflows:
+  1. Lead Capture → welcome email → assign sales rep
+  2. Lead Nurture if no payment → sequence emails
+  3. Payment Success → thank-you email
+  4. Lost Lead Re-engagement → re-engagement email
+  5. Abandoned Checkout Recovery
+- Use Laravel Jobs/Queues for async HubSpot API calls
+- Log all events in ActivityLogs
+
+Wait for confirmation before next section.
+
+---
+
+## **SECTION 5 – React Frontend (Landing + Admin Dashboard)**
+Generate React 18+ frontend:
+
+Landing page:
+- Lead capture form
+- Pricing
+- Stripe checkout button calling backend
+
+Admin dashboard:
+- Leads table with status
+- Deal pipeline view
+- Payments view
+- Conversion rate charts
+- Funnel analytics
+
+Requirements:
+- Modular reusable components
+- Hooks for API calls
+- Proper error handling and loading states
+- Fully responsive
+- Connect to Laravel APIs from backend
+
+Wait for confirmation before next section.
+
+---
+
+## **SECTION 6 – Testing & Deployment**
+Generate instructions and scripts for:
+
+- Full system testing (lead → Stripe → HubSpot → Dashboard)
+- Laravel queues setup (`php artisan queue:work` / Horizon)
+- Environment variables
+- Deployment instructions
+- Optional Docker setup
+
+---
+
+**General Instructions for Copilot:**
+- Only generate **one section at a time**.
+- Write fully working code with comments where necessary.
+- Use best practices for Laravel 11, React 18+, HubSpot API, and Stripe API.
+- Make code modular and clean for production readiness.
+- After generating each section, **wait for confirmation** before continuing.
